@@ -1,0 +1,58 @@
+//specification {
+//	element actor
+//	element system
+//	element component
+//	}
+
+//model {
+//  customer = actor 'Customer' {
+//    description 'The regular customer of the system'
+//    style {
+//      shape person
+//      color green
+//      }
+//    }
+
+//    saas = system 'Our SaaS' {
+//      component ui 'Frontend' {
+//        description 'Nextjs application, hosted on Vercel'
+//        style {
+//          icon tech:nextjs
+//          shape browser
+//        }
+//      }
+
+//      component backend 'Backend Services' {
+//        description """
+//              ### Web Application
+
+//              > Provides services to customers through
+//              > the web interface.
+
+//              | checks     |     |
+//              | :--------- | :-- |
+//              | check 1    | ✅  |
+//              | check 2    | ⛔️  |
+//              | check 3    | ✅  |
+//            """      }
+//    ui -> backend 'fetch via HTTPS'
+//  }
+//  customer -> ui 'Open In browser' {link https://github.com/likec4/likec4 'Repository'}
+//  customer -> saas 'Enjoy our product'
+//}
+//views {
+//  view index {
+//    title 'Landscape view'
+//    description """
+//         This diagram shows the **high-level**
+//         components and interactions.
+//       """
+//    include *
+//  }
+//  view of saas {
+//    include *
+//  }
+//  style customer {
+//    //color muted
+//  }
+//}

@@ -1,0 +1,14 @@
+# artefacts
+node_modules/
+.devenv/
+.agents/
+__pycache__/
+skills*
+
+# Prive
+notes/
+.benchmarks/
+.tools/
+.agents/
+dashboard.nix
+.pytest_cache/

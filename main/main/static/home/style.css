@@ -1,0 +1,525 @@
+/* ==========================================
+   1. THEME VARIABLES
+   ========================================== */
+
+:root {
+  --bg: #0e0e12;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-hover: rgba(255, 255, 255, 0.14);
+  --text: #1a1a1a;
+  --text-muted: #888;
+  --accent: #7c3aed;
+  --accent-glow: rgba(124, 58, 237, 0.35);
+  --dock-bg: rgba(255, 255, 255, 0.12);
+  --dock-border: rgba(255, 255, 255, 0.15);
+  --drawer-bg: rgba(255, 255, 255, 0.08);
+  --font-mono: "Fira Code", "Cascadia Code", "JetBrains Mono", monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --titleBar-bg: gold;
+}
+
+body.light {
+  --bg: #e8e4df;
+  --surface: rgba(0, 0, 0, 0.05);
+  --surface-hover: rgba(0, 0, 0, 0.1);
+  --text: #e0e0e0;
+  --text-muted: #666;
+  --accent: #6d28d9;
+  --accent-glow: rgba(109, 40, 217, 0.25);
+  --dock-bg: rgba(0, 0, 0, 0.45);
+  --dock-border: rgba(0, 0, 0, 0.15);
+  --drawer-bg: rgba(0, 0, 0, 0.65);
+  --titleBar-bg: lightblue;
+}
+
+/* ==========================================
+   2. RESET & BASE
+   ========================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: opacity 0.5s ease;
+}
+
+body::before {
+  background-image: url("assets/nature.png");
+  opacity: 1;
+}
+
+body::after {
+  background-image: url("assets/dark.jpg");
+  opacity: 0;
+}
+
+body.light::before {
+  opacity: 0;
+}
+
+body.light::after {
+  opacity: 1;
+}
+
+/* ==========================================
+   3. DESKTOP
+   ========================================== */
+
+.desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ==========================================
+   4. SHORTCUTS
+   ========================================== */
+
+.shortcuts {
+  position: fixed;
+  top: calc(20% + 120px);
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text);
+  min-width: 80px;
+  transition: background 0.15s;
+}
+
+.shortcut:hover {
+  background: var(--surface);
+}
+
+.shortcut:active {
+  background: var(--surface-hover);
+}
+
+.shortcut__icon {
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+}
+
+.shortcut__label {
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================
+    5. EXE WINDOW
+   ========================================== */
+
+.exe {
+  position: fixed;
+  top: 120px;
+  left: 120px;
+  width: 640px;
+  height: 480px;
+  background: var(--bg);
+  border: 1px solid var(--dock-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  min-width: 320px;
+  min-height: 240px;
+}
+
+.exe__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--titleBar-bg);
+  cursor: grab;
+  user-select: none;
+}
+
+.exe__titlebar:active {
+  cursor: grabbing;
+}
+
+.exe__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.exe__close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.exe__close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+.exe__canvas {
+  display: block;
+  width: 100%;
+  height: calc(100% - 36px);
+  background: #fff;
+}
+
+/* ==========================================
+    6. DOCK
+   ========================================== */
+
+.dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--dock-border);
+  border-radius: 20px;
+  padding: 8px 16px;
+  max-width: 90vw;
+  z-index: 100;
+}
+
+.dock__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.dock__item:hover {
+  background: var(--surface-hover);
+  transform: translateY(-3px);
+}
+
+.dock__icon {
+  width: 24px;
+  height: 24px;
+  filter: invert(1);
+  pointer-events: none;
+}
+
+body.light .dock__icon {
+  filter: none;
+}
+
+.dock__label {
+  font-size: 10px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   6. CLOCK
+   ========================================== */
+.clock {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: clamp(40px, 8vw, 100px);
+  color: var(--text);
+  opacity: 0.12;
+  user-select: none;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.clock__icon {
+  width: clamp(24px, 4vw, 48px);
+  height: clamp(24px, 4vw, 48px);
+  filter: none;
+}
+
+body.light .clock__icon {
+  filter: invert(1);
+}
+
+.clock__date {
+  font-family: "Helveltica";
+  font-size: 4vh;
+  top: 50%;
+  align-items: first baseline;
+  display: flex;
+  line-height: 1.1;
+}
+
+/* ==========================================
+   7. THEME TOGGLE
+   ========================================== */
+
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--dock-border);
+  color: var(--text);
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  z-index: 100;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  transform: rotate(20deg);
+}
+
+/* ==========================================
+   8. DRAWER (mobile)
+   ========================================== */
+
+.drawer-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(calc(100% - 36px));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-wrapper--open {
+  transform: translateY(0);
+}
+
+.drawer-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 24px;
+  cursor: pointer;
+  background: var(--drawer-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--dock-border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: background 0.2s;
+}
+
+.drawer-toggle:active {
+  opacity: 0.8;
+}
+
+.drawer-toggle__icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s;
+  filter: brightness(0);
+  opacity: 0.7;
+}
+
+.drawer__list {
+  display: none;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  padding: 10px 12px;
+  background: var(--drawer-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--dock-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.drawer__item {
+  flex: 0 0 auto;
+}
+
+.drawer__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+  min-width: 64px;
+}
+
+.drawer__link:active {
+  background: var(--surface-hover);
+}
+
+.drawer__icon {
+  width: 28px;
+  height: 28px;
+  filter: invert(1);
+}
+
+body.light .drawer__icon {
+  filter: none;
+}
+
+.drawer__label {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   9. MOBILE (<768px)
+   ========================================== */
+
+@media (max-width: 768px) {
+  .drawer__list {
+    display: flex;
+  }
+
+  .drawer-toggle {
+    display: flex;
+  }
+
+  .dock {
+    display: none;
+  }
+
+  .drawer-wrapper {
+    display: flex;
+  }
+
+  .shortcuts {
+    top: calc(20% + 80px);
+    left: 10px;
+    gap: 2px;
+  }
+
+  .shortcut {
+    min-width: 60px;
+    padding: 6px 8px;
+    background: transparent;
+  }
+
+  .shortcut__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    padding: 12px;
+    box-sizing: border-box;
+    transition: transform 0.15s;
+  }
+
+  body.light .shortcut__icon {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .shortcut:active .shortcut__icon {
+    transform: scale(0.92);
+  }
+
+  .shortcut__label {
+    font-size: 10px;
+  }
+
+  .exe {
+    top: 40px;
+    left: 10px;
+    width: calc(100vw - 20px);
+    height: calc(100vh - 80px);
+    min-width: 0;
+  }
+
+  .ascii-art {
+    font-size: clamp(5px, 2.5vw, 12px);
+  }
+}

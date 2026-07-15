@@ -1,0 +1,31 @@
+{% extends 'board_base.html' %}
+{% load i18n %}
+{% load mptt_tags %}
+{% load forum_tags %}
+
+{% block sub_title %}{% trans "Index" %}{% endblock sub_title %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h1>Forum</h1>
+    <p style="color: #757575; font-size: 18px; line-height: 1.5;">
+      Bienvenue sur le forum du Binary Club. Échange, entraide, discussions autour du code et de la tech.
+    </p>
+  </div>
+</div>
+
+<div class="forumlist-top-controls col-12 mb-3 px-0">
+  <div class="float-right">
+    <a href="{% url 'forum_tracking:mark_all_forums_read' %}" class="d-inline-block ml-3" style="font-size: 13px; color: #757575;"><i class="fas fa-check-circle">&nbsp;</i>{% trans "Mark forums read" %}</a>
+  </div>
+  <a href="{% url 'forum_tracking:unread_topics' %}" class="d-inline-block" style="font-size: 13px; color: #757575;">{% trans "View unread topics" %}</a>
+{% forum_list forums %}
+
+<div class="my-4 row">
+  <div class="forum-page-statistics col-12">
+    <h4 class="page-header">{% trans "Statistics" %}</h4>
+    <p class="statistics">{% trans "Total posts:" %}&nbsp;<b>{{ total_posts_count }}</b>&nbsp;&bull;&nbsp;{% trans "Total topics:" %}&nbsp;<b>{{ total_topics_count }}</b></p>
+  </div>
+</div>
+{% endblock content %}

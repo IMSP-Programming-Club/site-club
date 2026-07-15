@@ -1,0 +1,74 @@
+
+model {
+  Utilisateur membre {
+    title "Membre du club de programmation"
+    -[can]-> siteclub.ui "Lire/Publier des articles"
+    -[can]-> siteclub.ui "Discuter sur un challenge/sujet"
+    -[can]-> siteclub.ui "Consulter historique du club"
+    -[can]-> siteclub.ui "Leaderboard + Lien github + miscellanous"
+  }
+
+  Site siteclub {
+    title "Site web du club"
+    summary "simple HTML/CSS/JS"
+    Conteneur ui
+    Conteneur backend
+    -> Github "authentification"
+  }
+
+
+  Utilisateur visiteur {
+    title "Personne n'appartenant pas au club de programmation"
+    style {
+      size sm
+    }
+    -[can]-> siteclub.ui "Lire des articles"
+    -[can]-> siteclub.ui "Laisser des commentaire"
+    -[can]-> siteclub.ui "Consulter historique du club"
+  }
+
+  Extern Github {
+    title "Services Github"
+    summary "Un compte github lie ou non au Club de programmation"
+    icon tech:github
+    -> membre "Sign in"
+  }
+
+
+}
+
+views {
+
+  view of visiteur {
+    include
+      visiteur -> siteclub with {
+        multiple true
+      }
+  }
+  view of membre {
+    title "Accessible au membre"
+    include
+      membre -> Github,
+      Github -> siteclub,
+      membre -> siteclub with {
+        multiple true
+      }
+
+    style visiteur, Github {
+      color muted
+      opacity 10%
+    }
+
+    style membre, siteclub {
+      size large
+    }
+  }
+
+  view of siteclub {
+    include *
+    style visiteur {
+      color muted
+    }
+  }
+
+}

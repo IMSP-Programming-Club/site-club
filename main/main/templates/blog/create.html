@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if article %}Modifier{% else %}Écrire{% endif %} — B.log()</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'favicon_io/favicon.ico' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon_io/favicon-16x16.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon_io/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css">
+  <link rel="stylesheet" href="{% static 'blog/create.css' %}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="{% url 'blog:frontpage' %}" class="nav__logo">B.<span>log()</span></a>
+    <a href="{% url 'blog:frontpage' %}" class="nav__back">← Retour</a>
+  </nav>
+
+  <h1>{% if article %}Modifier l'article{% else %}Écrire un article{% endif %}</h1>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form method="post" action="">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="title">Titre</label>
+      <input type="text" id="title" name="title" value="{{ article.title|default:'' }}" required placeholder="Titre de l'article...">
+    </div>
+    <div class="form-group">
+      <label for="intro">Intro (une phrase)</label>
+      <textarea id="intro" name="intro" rows="2" placeholder="Résumé en une phrase...">{{ article.intro|default:'' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label for="body_markdown">Contenu (Markdown)</label>
+      <textarea id="body_markdown" name="body_markdown" rows="20" placeholder="Écris ton article en Markdown...">{{ article.body_markdown|default:'' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label for="tags">Tags (séparés par des virgules)</label>
+      <input type="text" id="tags" name="tags" value="{{ article.tags.all|join:', '|default:'' }}" placeholder="python, django, web">
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">{% if article %}Enregistrer{% else %}Publier{% endif %}</button>
+      <a href="{% url 'blog:frontpage' %}" class="btn btn--outline">Annuler</a>
+    </div>
+  </form>
+
+  <script src="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.js"></script>
+  <script>
+    const easyMDE = new EasyMDE({
+      element: document.getElementById('body_markdown'),
+      spellChecker: false,
+      nativeSpellcheck: true,
+      forceSync: true,
+      uploadImage: true,
+      imageUploadFunction: function(file, onSuccess, onError) {
+        const formData = new FormData();
+        formData.append('image', file);
+        {% if article %}
+        formData.append('post_id', '{{ article.id }}');
+        {% endif %}
+        fetch('{% url "blog:upload_image" %}', {
+          method: 'POST',
+          body: formData,
+          headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+        })
+        .then(r => r.json())
+        .then(data => {
+          if (data.url) onSuccess(data.url);
+          else onError('Upload failed');
+        })
+        .catch(() => onError('Upload failed'));
+      },
+      toolbar: [
+        'bold', 'italic', 'heading', '|',
+        'quote', 'unordered-list', 'ordered-list', '|',
+        'link', 'image', 'table', '|',
+        'preview', 'side-by-side', 'fullscreen', '|',
+        'guide',
+      ],
+    });
+  </script>
+</body>
+</html>

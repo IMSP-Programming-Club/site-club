@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Club — Blog</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'favicon_io/favicon.ico' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon_io/favicon-16x16.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon_io/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'blog/frontpage.css' %}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="{% url 'blog:frontpage' %}" class="nav__logo">B.<span>log()</span></a>
+    <div class="nav__actions">
+      <a href="{% url 'home:frontpage' %}" class="nav__link">Retour</a>
+      <a href="{% url 'blog:create_article' %}" class="nav__btn">Écrire</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero__content">
+      {% if active_tag %}
+      <h1 class="hero__title">#{{ active_tag }}</h1>
+      <p class="hero__subtitle">Articles tagués «&nbsp;{{ active_tag }}&nbsp;»</p>
+      <div class="hero__actions">
+        <a href="{% url 'blog:frontpage' %}" class="btn btn--ghost">← Tous les articles</a>
+      </div>
+      {% else %}
+      <h1 class="hero__title">Lire, écrire,<br><em>partager</em>.</h1>
+      <p class="hero__subtitle">Un espace pour ceux qui codent, qui créent, qui pensent. Le blog du Binary Club.</p>
+      <div class="hero__actions">
+        <a href="{% url 'blog:create_article' %}" class="btn btn--primary">Écrire un article</a>
+        <a href="{% url 'home:frontpage' %}" class="btn btn--ghost">← Retour à l'accueil</a>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if articles %}
+  <section class="feed">
+    {% for article in articles %}
+    <a href="{{ article.url }}" class="feed-item">
+      <div class="feed-item__title">{{ article.title }}</div>
+      {% if article.intro %}
+      <div class="feed-item__intro">{{ article.intro|safe }}</div>
+      {% endif %}
+      {% if article.tags.all %}
+      <div class="feed-item__tags">
+        {% for tag in article.tags.all %}
+        <span class="tag-badge">{{ tag.name }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="feed-item__meta">{{ article.first_published_at|date:"d F Y" }}</div>
+    </a>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <footer class="footer">Binary Club &mdash; 2026</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+specification {
+  element Utilisateur {
+    style {
+      color green
+      shape person
+    }
+  }
+
+  element Extern {
+    style {
+      color slate
+      shape component
+    }
+  }
+
+  element Site {
+    style {
+      color sky
+      shape browser
+      icon tech:django
+    }
+  }
+  element Conteneur {
+
+  }
+
+  relationship can {
+    line dotted
+    color amber
+  }
+  relationship call {
+    line dashed
+    color gray
+  }
+}

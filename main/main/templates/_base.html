@@ -1,0 +1,118 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html {% get_current_language as LANGUAGE_CODE %}lang="{{ LANGUAGE_CODE }}">
+  <head>
+    {% block head %}
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
+    <title>{% block title %}{{ site.name }}{% endblock %}</title>
+    <meta name="created" content="{% now "jS M Y h:i" %}" />
+    <meta name="description" content="{% block meta_description %}{% endblock meta_description %}" />
+    <meta name="keywords" content="{% block meta_keywords %}{% endblock meta_keywords %}"/>
+    {% endblock head %}
+
+    {% block css %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+      body {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        color: #242424;
+        background: #fff;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: #2563eb; }
+      a:hover { color: #1d4ed8; text-decoration: underline; }
+      .navbar.bg-primary {
+        background: #fff !important;
+        border-bottom: 1px solid #f0f0f0;
+        box-shadow: none;
+      }
+      .navbar .navbar-brand {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #242424 !important;
+      }
+      .navbar .navbar-brand span { color: #2563eb; }
+      .navbar .nav-link,
+      .navbar .btn-outline-light {
+        color: #2563eb !important;
+        border-color: #2563eb !important;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .navbar .nav-link:hover { color: #1d4ed8 !important; }
+      .navbar-dark .navbar-toggler {
+        border-color: #2563eb;
+      }
+      .navbar-dark .navbar-toggler-icon {
+        display: none;
+      }
+      .navbar .btn-outline-light:hover {
+        background: #2563eb !important;
+        border-color: #2563eb !important;
+        color: #fff !important;
+      }
+      .card {
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+        box-shadow: none;
+      }
+      .card-header {
+        background: #fff;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .card-header h3 a,
+      .card-header h3 { color: #242424 !important; font-weight: 600; }
+      .forum-name-link { font-weight: 500; font-size: 15px; }
+      .forum-description { font-size: 13px; color: #757575; }
+      .btn-primary {
+        background: #2563eb;
+        border-color: #2563eb;
+        border-radius: 99px;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 18px;
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+      }
+      .btn-link { color: #2563eb; }
+      .btn-link:hover { color: #1d4ed8; }
+      .controls-link-wrapper a { font-size: 13px; color: #757575; font-weight: 600; }
+      .controls-link-wrapper a:hover { color: #242424; text-decoration: none; }
+      .forumlist .border-bottom { border-color: #f0f0f0 !important; }
+      .forum-count,
+      .forum-last-post { font-size: 13px; color: #757575; }
+      .forum-last-post a { color: #757575; }
+      .forum-last-post a:hover { color: #242424; }
+      .statistics { font-size: 14px; color: #757575; }
+      .page-header { font-size: 16px; font-weight: 600; color: #242424; }
+      .breadcrumb {
+        background: none;
+        padding: 0;
+        font-size: 13px;
+      }
+      .breadcrumb a { color: #757575; }
+      .breadcrumb a:hover { color: #242424; }
+      .breadcrumb .active { color: #242424; }
+      h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+    </style>
+    {% endblock css %}
+
+    {% block extra_css %}{% endblock extra_css %}
+  </head>
+  <body>
+    {% block js %}
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% endblock js %}
+
+    {% block body %}
+    {% endblock body %}
+
+    {% block extra_js %}{% endblock extra_js %}
+  </body>
+</html>

@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} — B.log()</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'favicon_io/favicon.ico' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon_io/favicon-16x16.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon_io/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'blog/blog_post.css' %}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="{% url 'blog:frontpage' %}" class="nav__logo">B.<span>log()</span></a>
+    <a href="{% url 'blog:frontpage' %}" class="nav__back">← Retour</a>
+  </nav>
+
+  <article>
+    <h1>{{ page.title }}</h1>
+    <div class="article-meta">
+      {% if page.owner %}
+      <div class="article-meta__author">
+        <img src="{% url 'avatar' user_id=page.owner.id %}" alt="" class="avatar avatar--sm" loading="lazy">
+        <span>{{ page.owner.username }}</span>
+      </div>
+      {% endif %}
+      {{ page.first_published_at|date:"d F Y" }}
+      {% if page.tags.all %}
+      <div class="article-meta__tags">
+        {% for tag in page.tags.all %}
+        <a href="{% url 'blog:by_tag' tag=tag.slug %}" class="tag-badge">{{ tag.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% if page.intro %}
+    <div class="article__intro">{{ page.intro }}</div>
+    {% endif %}
+    <div class="article__body">{{ rendered_body|safe }}</div>
+  </article>
+
+  <section class="comments">
+    <h2>Commentaires</h2>
+
+    {% if comments %}
+      {% for comment in comments %}
+        {% if not comment.parent_id %}
+        <div class="comment">
+          <div class="comment__meta">
+            <img src="{% url 'avatar' user_id=comment.author.id %}" alt="" class="avatar avatar--sm" loading="lazy">
+            <strong>{{ comment.author.username }}</strong>
+            &nbsp;·&nbsp;{{ comment.created_at|timesince }}
+          </div>
+          <div class="comment__content">{{ comment.rendered_content|safe }}</div>
+          <button class="comment__reply" onclick="replyTo({{ comment.id }}, '{{ comment.author.username }}')">Répondre</button>
+
+          {% for reply in comment.replies.all %}
+          <div class="comment comment--depth-1">
+            <div class="comment__meta">
+              <img src="{% url 'avatar' user_id=reply.author.id %}" alt="" class="avatar avatar--sm" loading="lazy">
+              <strong>{{ reply.author.username }}</strong>
+              &nbsp;·&nbsp;{{ reply.created_at|timesince }}
+            </div>
+            <div class="comment__content">{{ reply.rendered_content|safe }}</div>
+            <button class="comment__reply" onclick="replyTo({{ reply.id }}, '{{ reply.author.username }}')">Répondre</button>
+
+            {% for subreply in reply.replies.all %}
+            <div class="comment comment--depth-2">
+              <div class="comment__meta">
+                <img src="{% url 'avatar' user_id=subreply.author.id %}" alt="" class="avatar avatar--sm" loading="lazy">
+                <strong>{{ subreply.author.username }}</strong>
+                &nbsp;·&nbsp;{{ subreply.created_at|timesince }}
+              </div>
+              <div class="comment__content">{{ subreply.rendered_content|safe }}</div>
+              <button class="comment__reply" onclick="replyTo({{ subreply.id }}, '{{ subreply.author.username }}')">Répondre</button>
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <p class="empty-state">Aucun commentaire pour le moment.</p>
+    {% endif %}
+
+    <div class="comment-form">
+      <h3 id="reply-label" class="reply-label">Laisser un commentaire</h3>
+      <form method="post" action="{% url 'blog:add_comment' slug=page.slug %}">
+        {% csrf_token %}
+        <input type="hidden" name="parent_id" id="parent_id" value="">
+        <textarea name="content" id="comment-content" placeholder="Écris ton commentaire... (Markdown supporté)" required></textarea>
+        <div class="comment-form__hint">**gras** *italique* `code`</div>
+        <div class="comment-form__actions">
+          <button type="submit" class="btn btn--primary">Envoyer</button>
+          <button type="button" class="btn btn--ghost" id="cancel-reply" style="display: none;" onclick="cancelReply()">Annuler la réponse</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">Binary Club &mdash; 2026</footer>
+
+  <script>
+    function replyTo(parentId, username) {
+      document.getElementById('parent_id').value = parentId;
+      document.getElementById('reply-label').textContent = 'Répondre à ' + username;
+      document.getElementById('cancel-reply').style.display = 'inline-block';
+      document.getElementById('comment-content').focus();
+    }
+    function cancelReply() {
+      document.getElementById('parent_id').value = '';
+      document.getElementById('reply-label').textContent = 'Laisser un commentaire';
+      document.getElementById('cancel-reply').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

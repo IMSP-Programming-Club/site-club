@@ -1,0 +1,58 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: #242424; background: #fff; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding: 24px; max-width: 900px; margin: 0 auto;
+}
+a { text-decoration: none; color: inherit; }
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px;
+}
+.nav__logo { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.nav__logo span { color: #2563eb; }
+.nav__back { font-size: 14px; color: #757575; font-weight: 600; }
+.nav__back:hover { color: #242424; }
+h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; }
+.error { color: #dc2626; font-size: 14px; margin-bottom: 16px; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 14px; font-weight: 600;
+  color: #757575; margin-bottom: 6px; text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-group input, .form-group textarea {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid #e0e0e0; border-radius: 6px;
+  font-family: inherit; font-size: 15px; color: #242424;
+  transition: border-color 0.15s;
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: #2563eb;
+}
+.form-actions { margin-top: 24px; }
+
+.btn {
+  font-size: 16px; font-weight: 600; padding: 12px 28px;
+  border-radius: 99px; border: none; cursor: pointer;
+  transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn--primary { background: #2563eb; color: #fff; }
+.btn--primary:hover { background: #1d4ed8; }
+.btn--outline {
+  background: transparent; color: #242424; border: 1px solid #d0d0d0; margin-left: 12px;
+}
+.btn--outline:hover { border-color: #242424; }
+
+.editor-toolbar { border-radius: 6px 6px 0 0 !important; }
+.CodeMirror { border-radius: 0 0 6px 6px !important; min-height: 400px; }
+.editor-preview { font-family: Georgia, "Times New Roman", Times, serif; }
+.editor-preview h1, .editor-preview h2, .editor-preview h3 {
+  font-weight: 700; letter-spacing: -0.3px;
+}
+.editor-preview img { max-width: 100%; border-radius: 8px; }
+.editor-preview pre { background: #f6f8fa; border-radius: 6px; padding: 16px; font-size: 14px; overflow-x: auto; }
+.editor-preview code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 14px; }
+.editor-preview blockquote { border-left: 4px solid #2563eb; padding-left: 16px; color: #757575; }

@@ -1,0 +1,28 @@
+model {
+  extend siteclub {
+    ui -[call]-> backend "Clique sur un lien" {
+      description """
+      Liens disponibles dans  le menu:
+      * logs
+      * home
+      * blog
+      * forum
+    """
+      navigateTo login
+    }
+  }
+}
+
+views {
+  dynamic view login {
+    title "Authentification par github"
+    include *
+    membre -> siteclub.ui "se connecter"
+    siteclub.ui -> siteclub.backend "requete vers l'url login"
+    siteclub.backend -> Github "Api github/cookie"
+    Github -> siteclub.backend "Nom et email"
+    siteclub.backend -> siteclub.backend "Stockage dans la base de donnees"
+    siteclub.backend -> siteclub.ui "Connecte avec succes"
+  }
+
+}

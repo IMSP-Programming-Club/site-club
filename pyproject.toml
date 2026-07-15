@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "main.settings"
+testpaths = ["main"]
+pythonpath = ["main"]
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
